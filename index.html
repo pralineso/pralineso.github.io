@@ -1,74 +1,44 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <title>Stlite app</title>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.76.1/build/style.css"
-    />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mariana Xavier | Portfólio</title>
+    <meta name="description" content="Projetos de Mariana Xavier, desenvolvedora Python com experiência em processamento de dados, automação e pipelines ETL.">
+    <link rel="icon" href="images/saturno.ico">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="projects.js"></script>
+    <script defer src="portfolio.js"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module">
-import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@0.76.1/build/stlite.js"
-mount(
-  {
-    requirements: [],
-    entrypoint: "streamlit_app.py",
-    files: {
-"streamlit_app.py": `import streamlit as st
-
-st.set_page_config(
-    page_title="Pralineso",
-    page_icon="images/saturn.png",  # Emoji como ícone
-   # layout="wide"
-)
-
-st.header('Olá! Que bom ter você por aqui! 👋')
-st.markdown('Este é o meu portfólio, onde compartilho projetos desenvolvidos ao longo da minha trajetória em tecnologia, com foco em dados, análise e desenvolvimento de soluções. Aqui você encontrará alguns projetos práticos que representam parte da minha evolução e dos conhecimentos que venho construindo.')
-
-# st.divider()
-st.subheader('Veja alguns projetos:')
-
-## side bar/expander com os projetos
-tab1, tab2, tab3= st.tabs(["Dashboard", "Projeto Estatística", "Streamlit"])
-
-
-with tab1:
-    st.subheader("Dashboard - Estágio MedVed")
-    st.markdown("Dashboard com resumo dos atendimentos de um Estágio de 1 mês em Medicina Veterinária utilizando o Microsoft Power BI.")
-    st.page_link("https://app.powerbi.com/view?r=eyJrIjoiMzU4OGQ3OGItODdlYS00ZjNiLTk2ZDAtYzk3ODlhMzdjYTU5IiwidCI6IjkxY2NiMjVhLTc0MDAtNDlmNC1hM2ViLTU5Mjg1YTFmMzFjMSJ9&pageName=ReportSectionbb7669300520a71e49e5", label="Clique aqui para visualizar", icon="🩺")
-
-
-    st.subheader("Dashboard - Controle de Tarefas")
-    st.markdown("Dashboard para acompanhamento de tarefas de uma equipe de trabalho ficticia utilizando o Microsoft Power BI.")
-    st.page_link("https://app.powerbi.com/view?r=eyJrIjoiODdiYjE2NDAtZjk3Zi00YTQ5LWJlMWItZWM3NGE3ODcxYTY1IiwidCI6IjkxY2NiMjVhLTc0MDAtNDlmNC1hM2ViLTU5Mjg1YTFmMzFjMSJ9&pageName=ReportSectionb0aaba867e33104b95c4", label="Clique aqui para visualizar", icon="📝")
-
-with tab2:
-    st.subheader("Projeto Estatística - Análise dos Preços de Imóveis")
-    st.markdown("Slide de apresentação de um projeto de Estatística com analise dos preços de imoveis no Brasil.")
-    st.page_link("https://www.canva.com/design/DAGM7rWmTTA/QgGjp12opbG5-0ps0ZUIDQ/view?utm_content=DAGM7rWmTTA&utm_campaign=designshare&utm_medium=link&utm_source=editor", label="Clique aqui para visualizar", icon="🏘️")
-
-with tab3:
-  st.markdown("🏗️ Em constante evolução!")
-  #  st.subheader("Gatos")
-  #  st.markdown("O projeto Gatos é uma aplicação que foi desenvolvida em Python (Streamlit) com os dados da base TheCatAPI. Esssa aplicação faz uma breve análise dos dados das raças de alguns gatos. ")
-  #  st.page_link("https://static.streamlit.io/examples/lion.jpg", label="Link da aplicação", icon="🐱")
-
-`,
-
-},
-  },
-  document.getElementById("root")
-)
-
-    </script>
+    <header>
+      <h1>Mariana Xavier</h1>
+      <p>Sou formada em Sistemas de Informação e atuo como desenvolvedora Python, com experiência em processamento de dados, automação, pipelines ETL e validação de informações.</p>
+      <p>Tenho interesse em engenharia de dados, qualidade de dados e desenvolvimento de soluções tecnológicas. Gosto de explorar diferentes áreas da tecnologia por meio de projetos que conectam conhecimento teórico e aplicações práticas.</p>
+      <p>Este espaço reúne meus projetos, experimentos e aprendizados.</p>
+    </header>
+    <main>
+      <h2>Meus projetos</h2>
+      <p>Projetos que aplicam conceitos de dados, desenvolvimento e automação, organizados por área de atuação.</p>
+      <div id="categories" role="group" aria-label="Categorias de projetos"></div>
+      <div id="projects" aria-live="polite"></div>
+      <noscript>Ative o JavaScript para visualizar os projetos.</noscript>
+    </main>
+    <template id="card">
+      <article>
+        <img alt="">
+        <h3></h3>
+        <p></p>
+        <div class="actions">
+          <span class="tool"></span>
+          <a target="_blank" rel="noopener noreferrer">Ver projeto
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 4H3v13h13v-6M9 11l8-8m-6 0h6v6"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+    </template>
+    <footer>© 2026 Mariana Xavier · Portfólio</footer>
   </body>
-  <!-- Generated from Stlite Sharing (https://edit.share.stlite.net/) -->
 </html>
